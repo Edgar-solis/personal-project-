@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmony - Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar with Playlists -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-title">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="app-icon">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                    </svg>
+                    Harmony
+                </h1>
+            </div>
+
+            <div class="sidebar-search">
+                <input type="text" id="playlistSearch" placeholder="Create new playlist..." class="playlist-search-input">
+                <button id="createPlaylistBtn" class="create-playlist-btn" title="Create Playlist">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="playlists-container">
+                <div class="playlist-category">
+                    <h3 class="category-title">Your Playlists</h3>
+                    <div class="playlists-list" id="playlistsList">
+                        <!-- Playlists will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.5 1h-8C6.12 1 5 2.12 5 3.5v17C5 21.88 6.12 23 7.5 23h8c1.38 0 2.5-1.12 2.5-2.5v-17C18 2.12 16.88 1 15.5 1zm-4 21c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5-4H7V4h9v14z"/>
+                    </svg>
+                    <input type="text" id="songSearch" placeholder="Search songs, artists...">
+                </div>
+            </div>
+            <!-- Popular Songs -->
+            <div class="popular-section">
+                <div class="popular-header">
+                    <h2>Popular Songs</h2>
+                </div>
+                <div class="popular-list" id="popularList">
+                    <!-- Popular songs cards added by JS -->
+                </div>
+            </div>
+
+            <!-- Now Playing Card -->
+            <div class="now-playing-card">
+                <div class="album-art-small">
+                    <div class="album-cover-small" id="albumCoverSmall"></div>
+                </div>
+                <div class="now-playing-info">
+                    <p class="now-playing-label">Now Playing</p>
+                    <h2 class="song-title-large" id="songTitleLarge">Select a song</h2>
+                    <p class="artist-name-large" id="artistNameLarge">No artist</p>
+                </div>
+            </div>
+
+            <!-- Mini Player -->
+            <div class="mini-player">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                        <input type="range" class="progress-slider" id="progressSlider" min="0" max="100" value="0">
+                    </div>
+                    <div class="time-display">
+                        <span class="current-time" id="currentTime">0:00</span>
+                        <span class="duration" id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button class="control-btn" id="prevBtn" title="Previous">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                        </svg>
+                    </button>
+
+                    <button class="control-btn play-btn" id="playBtn" title="Play/Pause">
+                        <svg viewBox="0 0 24 24" fill="currentColor" class="play-icon">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" class="pause-icon" style="display: none;">
+                            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                        </svg>
+                    </button>
+
+                    <button class="control-btn" id="nextBtn" title="Next">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 18h2V6h-2zm-11-7l8.5-6v12z"/>
+                        </svg>
+                    </button>
+
+                    <button class="control-btn shuffle-btn" id="shuffleBtn" title="Shuffle">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10.59 9.38L6.41 5.2l1.41-1.41L12 7.59l6.18-6.18 1.41 1.41L13.41 9.38l6.18 6.18-1.41 1.41L12 12.41l-6.18 6.18-1.41-1.41 6.18-6.18zM14.5 4h2v3h-2V4zm0 9h2v3h-2v-3z"/>
+                        </svg>
+                    </button>
+
+                    <button class="control-btn repeat-btn" id="repeatBtn" title="Repeat">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Volume Control -->
+                <div class="volume-container">
+                    <svg class="volume-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                    </svg>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                    <span class="volume-value" id="volumeValue">70%</span>
+                </div>
+            </div>
+
+            <!-- Songs Grid Section -->
+            <div class="songs-section">
+                <div class="section-header">
+                    <h2 class="section-title" id="sectionTitle">All Songs</h2>
+                    <div class="view-options">
+                        <button class="view-btn active" id="viewList" title="List View">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"/>
+                            </svg>
+                        </button>
+                        <button class="view-btn" id="viewGrid" title="Grid View">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="songs-list" id="playlist">
+                    <!-- Songs will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Player Section (Original) -->
+        <div class="player">
+        </div>
+    </div>
+
+    <!-- Hidden audio element -->
+    <audio id="audioPlayer"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
